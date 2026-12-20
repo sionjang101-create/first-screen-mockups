@@ -1,0 +1,110 @@
+@font-face{font-family:NK;src:url(font/NotoSansKR-Black.woff) format("woff");font-weight:900;font-display:swap}
+@font-face{font-family:PT;src:url(font/Pretendard-Medium.woff) format("woff");font-weight:500;font-display:swap}
+@font-face{font-family:PT;src:url(font/Pretendard-SemiBold.woff) format("woff");font-weight:600;font-display:swap}
+@property --r{syntax:"<length>";inherits:false;initial-value:0px}
+:root{--pad:clamp(20px,3.2vw,56px);--lit:#ffd9a8}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#050506;color:#fff;font:500 16px/1.5 PT,"Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+::selection{background:var(--lit);color:#111}
+button,a{font:inherit;color:inherit;background:none;border:0;text-decoration:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--lit);outline-offset:5px}
+#hall{position:fixed;inset:0;overflow:hidden}
+#hall::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(5,5,6,.55),rgba(5,5,6,0) 10%),linear-gradient(0deg,rgba(5,5,6,.92),rgba(5,5,6,.62) 16%,rgba(5,5,6,0) 30%)}
+.scene{position:absolute;inset:0}
+.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+.lit{--r:0px;-webkit-mask-image:radial-gradient(circle at var(--x,50%) var(--y,40%),#000 calc(var(--r)*.72),transparent var(--r));mask-image:radial-gradient(circle at var(--x,50%) var(--y,40%),#000 calc(var(--r)*.72),transparent var(--r))}
+.lit.open{--r:230vmax;transition:--r 1.5s cubic-bezier(.45,.02,.2,1)}
+.lit.done{-webkit-mask-image:none;mask-image:none}
+.led{position:absolute;display:grid;place-content:center;text-align:center;container-type:size}
+.led p{opacity:0;transition:opacity .7s .35s}
+.open .led p,.done .led p{opacity:1}
+.led::before{content:"";position:absolute;inset:0;background:radial-gradient(closest-side,var(--d,transparent),transparent)}
+[data-k=vision] .led,[data-k=award] .led{place-content:start center}[data-k=vision] .led p{margin-top:9cqh}[data-k=anniv]{--d:rgba(92,30,6,.86)}[data-k=award]{--d:rgba(60,18,4,.5)}[data-k=official]{--d:rgba(14,22,42,.82)}
+.led p{position:relative;font:900 min(15cqw,27cqh)/1.14 NK,PT,sans-serif;letter-spacing:-.055em;word-break:keep-all}
+header{position:relative;display:flex;justify-content:space-between;align-items:center;padding:20px var(--pad)}
+.logo{font:900 30px/1 NK,PT,sans-serif;letter-spacing:-.06em}
+nav{display:flex;gap:34px;align-items:center}
+nav>*{padding:8px 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .35s cubic-bezier(.2,.8,.2,1)}
+nav>*:hover{background-size:100% 1.5px}
+nav svg{width:12px;height:12px;margin-left:5px;fill:none;stroke:currentColor;stroke-width:1.5}
+.ask{font-weight:600}
+#intro{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:max-content;max-width:calc(100vw - 2*var(--pad));text-align:center;font:900 clamp(40px,6.6vw,112px)/1.14 NK,PT,sans-serif;letter-spacing:-.06em;pointer-events:none;transition:opacity .22s}
+.on #intro{opacity:0}
+.cue{position:absolute;left:var(--pad);right:var(--pad);bottom:58px}
+#say{font-size:18px;margin-bottom:18px;word-break:keep-all}
+.cues{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.cues button{position:relative;text-align:left;padding:16px 0 4px;font:600 clamp(19px,1.9vw,28px)/1.25 PT,sans-serif;letter-spacing:-.03em;color:#b9b4ac;border-top:1px solid rgba(255,255,255,.34);transition:color .3s;white-space:nowrap}
+.cues button::before{content:"";position:absolute;left:0;top:-2px;height:3px;width:100%;background:var(--lit);transform:scaleX(0);transform-origin:0 50%;transition:transform .9s cubic-bezier(.3,.8,.2,1)}
+.cues button:hover{color:#fff}
+.cues button[aria-pressed=true]{color:#fff}
+.cues button[aria-pressed=true]::before{transform:none}
+footer{text-wrap:balance;word-break:keep-all;position:absolute;left:var(--pad);right:var(--pad);bottom:16px;font-size:13.5px;color:#a7a29a}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);background:#fff;color:#111;padding:12px 18px;font-size:15px;opacity:0;pointer-events:none;transition:.3s;max-width:calc(100vw - 32px);word-break:keep-all}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-aspect-ratio:4/5){
+  header{padding-top:16px}nav{gap:16px;font-size:15px}nav>button:not(.ask){display:none}
+  .scene img{object-position:50% 30%}
+  #hall::after{background:linear-gradient(rgba(5,5,6,.7),rgba(5,5,6,0) 14%),linear-gradient(0deg,rgba(5,5,6,.96),rgba(5,5,6,.86) 25%,rgba(5,5,6,0) 46%)}
+  .led p{font-size:min(17.5cqw,22cqh)}
+  .cues{grid-template-columns:1fr 1fr;gap:12px 18px}.cues button{padding-top:12px;font-size:20px}
+  #say{font-size:16px;margin-bottom:14px}.cue{bottom:70px}footer{font-size:12.5px;bottom:14px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (min-aspect-ratio:4/5){[data-k=vision] .led br,[data-k=award] .led br{display:none}[data-k=award] .led p{margin-top:24cqh;white-space:nowrap;font-size:min(6.5cqw,19cqh)}[data-k=vision] .led p{margin-top:17cqh;white-space:nowrap;font-size:min(10.4cqw,30cqh)}}
+@media (max-aspect-ratio:4/5){[data-k=award] .led p{margin-top:15cqh;font-size:12cqw}[data-k=vision] .led p{margin-top:14cqh}}
+
+/* 비전 선포식만 명조: 가는 획과 넉넉한 자간 */
+[data-k=vision] .led p{font-family:'Noto Serif KR',serif;font-weight:400;letter-spacing:.015em;text-shadow:0 0 .5em rgba(140,196,255,.45)}
+@media (min-aspect-ratio:4/5){[data-k=vision] .led p{font-size:min(8.4cqw,25cqh);margin-top:15cqh}}
+@media (max-aspect-ratio:4/5){[data-k=vision] .led p{font-size:14cqw;line-height:1.3;margin-top:11cqh}}
+
+/* 비전 선포식: 단추에 불이 들어오고, 해가 떠오르고, 그 빛이 글자를 가운데부터 켠다 */
+.cam{position:absolute;inset:0;transform-origin:var(--ox) var(--oy);transform:translateY(var(--dy)) scale(var(--z))}
+.cam .led{overflow:hidden;clip-path:inset(0 0 1.2% 0)}
+.cam .led::before{display:none}
+.cam .led picture,.cam .led img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.cam .night{filter:brightness(.2) saturate(.75)}
+.day{-webkit-mask-image:radial-gradient(circle at 50% 67%,#000 calc(var(--s)*.5),transparent var(--s));mask-image:radial-gradient(circle at 50% 67%,#000 calc(var(--s)*.5),transparent var(--s));--s:220cqw}
+@property --s{syntax:"<length>";inherits:false;initial-value:0px}
+.sun,.ray{position:absolute;left:50%;top:66.6%;mix-blend-mode:screen;pointer-events:none}
+.sun{width:46cqw;aspect-ratio:1;margin:-23cqw 0 0 -23cqw;background:radial-gradient(closest-side,rgba(255,240,214,.75),rgba(255,206,140,.26) 18%,rgba(110,170,255,.12) 45%,transparent)}
+.ray{width:96cqw;height:1.1cqh;margin:-.55cqh 0 0 -48cqw;background:radial-gradient(closest-side,#fff,rgba(150,205,255,.55) 35%,transparent)}
+.orb{position:absolute;aspect-ratio:2.2;transform:translate(-50%,-50%);mix-blend-mode:screen;background:radial-gradient(closest-side,rgba(190,225,255,.5),rgba(90,160,255,.22) 45%,transparent)}
+.cam .led p{opacity:1!important;transition:none;text-shadow:none;filter:drop-shadow(0 0 .16em rgba(160,205,255,.38))}
+.cam .led b{font-weight:inherit;display:inline-block;background:linear-gradient(#e6f1ff 25%,#fff 60%,#ffe9c6 96%);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (min-aspect-ratio:4/5){[data-k=vision] .led p{font-size:min(7.4cqw,25cqh);margin-top:17cqh;letter-spacing:.03em}}
+@media (prefers-reduced-motion:no-preference){
+  .open .cam{animation:push 3.6s cubic-bezier(.5,0,.12,1) both}
+  .open .cam>picture{animation:room 1.1s 1.15s ease-out both}
+  .open .orb{animation:press .9s .55s ease-out both}
+  .open .day{animation:dawn 2.1s 1.15s cubic-bezier(.3,.1,.2,1) both}
+  .open .sun{animation:flare 2.2s 1.05s cubic-bezier(.2,.8,.2,1) both,breath 7s 3.4s ease-in-out infinite alternate}
+  .open .ray{animation:ray 2s 1.1s cubic-bezier(.15,.8,.2,1) both}
+  .open .cam b{animation:on 1.1s calc(1.45s + var(--i)*.15s) ease-out both}
+}
+@keyframes push{from{transform:none}}
+@keyframes room{from{filter:brightness(.28)}}
+@keyframes press{from{opacity:0}35%{opacity:1;filter:brightness(2.4)}}
+@keyframes dawn{from{--s:0px}}
+@keyframes flare{from{opacity:0;transform:scale(.05)}32%{opacity:1;transform:scale(1.9)}}
+@keyframes breath{to{transform:scale(1.14)}}
+@keyframes ray{from{opacity:0;transform:scaleX(0)}30%{opacity:1;transform:scaleX(1.25) scaleY(2.6)}}
+@keyframes on{from{opacity:.05;filter:brightness(.6)}35%{opacity:1;filter:brightness(1.6) drop-shadow(0 0 .22em #ffe2b0)}}
+.cam>picture,.cam .led picture{display:block;position:absolute;inset:0}
+.cam .day img{filter:brightness(.9) contrast(1.16) saturate(1.12)}
+.sun{background:radial-gradient(closest-side,rgba(255,244,226,.6),rgba(255,214,160,.14) 16%,rgba(90,150,255,.07) 42%,transparent)}
+.cam .led b{background-image:linear-gradient(#eaf3ff 25%,#fff 62%,#fff0d6 98%)}
+[data-k=vision]::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#050506 15%,rgba(5,5,6,.8) 24%,rgba(5,5,6,0) 36%)}
+
+/* 메뉴와 겹치던 막 윗선, 로고 뒤 조명, 무대 앞선, 공식행사 대비 */
+[data-k=award] picture,[data-k=award] .led{transform-origin:50% 100%}
+[data-k=award]{transform:scale(1.075);transform-origin:50% 100%}
+[data-k=vision] .led p{font-weight:600}
+[data-k=official] .led::before{background:rgba(9,15,33,.5)}
+#hall::after{z-index:2;background:linear-gradient(rgba(5,5,6,.82),rgba(5,5,6,.5) 7%,rgba(5,5,6,0) 17%),linear-gradient(0deg,rgba(5,5,6,.94),rgba(5,5,6,.66) 16%,rgba(5,5,6,0) 30%)}
+@media (min-aspect-ratio:4/5){[data-k=vision] .led p{margin-top:21cqh}}
+@media (max-aspect-ratio:4/5){#hall::after{background:linear-gradient(#050506 7%,rgba(5,5,6,.7) 11%,rgba(5,5,6,0) 20%),linear-gradient(0deg,#050506 25%,rgba(5,5,6,0) 42%)}}
+@media (min-aspect-ratio:4/5){#hall::after{background:linear-gradient(rgba(5,5,6,.8),rgba(5,5,6,.5) 5%,rgba(5,5,6,0) 11%),linear-gradient(0deg,rgba(5,5,6,.94),rgba(5,5,6,.66) 16%,rgba(5,5,6,0) 30%)}
+  [data-k=award] .led p{margin-top:30cqh}[data-k=vision] .led p{margin-top:24.5cqh;font-size:min(7.2cqw,24cqh)}}
+@media (max-aspect-ratio:4/5){#hall::after{background:linear-gradient(#050506 7%,rgba(5,5,6,.6) 10%,rgba(5,5,6,0) 14%),linear-gradient(0deg,#050506 25%,rgba(5,5,6,0) 42%)}
+  [data-k=award] .led p{margin-top:24cqh;font-size:11.4cqw}[data-k=official] .led p{font-size:14.2cqw}}
