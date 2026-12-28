@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:,">
+<title>위아클래스 첫 화면 시안</title>
+<link rel="preload" href="font/Pretendard-SemiBold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="s.css">
+</head>
+<body>
+<a class="skip" href="#work">본문으로 건너뛰기</a>
+<header class="nav" id="nav">
+  <a class="logo" href="#top">WE ARE CLASS</a>
+  <nav aria-label="주 메뉴"><a href="#work">작업</a><a href="#how">진행 순서</a><button type="button" data-soon>회사소개서</button></nav>
+  <button type="button" class="pill dark" data-soon>견적 문의</button>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero" data-at="0" aria-labelledby="h1">
+    <div class="set" id="set" aria-hidden="true"><div class="scr" id="scr"></div><canvas id="cam"></canvas></div>
+    <div class="veil" aria-hidden="true"></div><div class="veil near" aria-hidden="true"></div>
+    <div class="say" id="say">
+      <h1 id="h1">기획안 하나가<br>모든 화면의 영상이 됩니다</h1>
+      <p>영상, 디자인, 모션, 로컬라이징까지<br class="mb"> 한 팀이 맡는 B2B 영상 파트너</p>
+      <div class="acts"><button type="button" class="pill dark big" data-soon>견적 문의</button><a class="ring" href="#work"><i aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7 4.8v10.4L15.4 10z"/></svg></i>작업 보기</a></div>
+    </div>
+    <div class="note" id="note" aria-live="polite"><button type="button" class="back" id="back"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>전체 보기</button><h2 id="nt"></h2><p id="np"></p><dl><dt>이 자리에 걸 작업</dt><dd id="nw"></dd><dd class="by" id="nk"></dd></dl><p class="ex">지금 화면 속 영상은 예시입니다.</p></div>
+    <div class="dock">
+      <p class="trust"><strong>고객 평점 9.8점</strong><br>2026 수출바우처 홍보영상 수행기관</p><p class="hint" id="hint"><span class="pc">같은 영상이 </span>화면마다 재구성됩니다. 눌러 보세요.</p>
+      <div class="tabs" role="group" aria-label="화면 고르기">
+        <button type="button" data-go="1"><b class="a916"></b>휴대폰</button><button type="button" data-go="2"><b class="a1610"></b>노트북</button><button type="button" data-go="3"><b class="a31"></b>행사 무대</button><button type="button" data-go="4"><b class="a34"></b>도심 전광판</button>
+      </div>
+      <button type="button" class="stop" id="stop" aria-label="영상 멈추기"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pa" d="M7 5v10M13 5v10"/><path class="pl" d="M7 4.8v10.4L15.4 10z"/></svg></button>
+    </div>
+  </section>
+
+  <section class="with" aria-label="함께한 곳">
+    <p><strong>고객 평점 9.8점</strong><span>2026 수출바우처 홍보영상 수행기관</span></p>
+    <ul><li>SAMSUNG</li><li>KOICA</li><li>MEGAZONE</li><li>VISANG</li><li>MEGASTUDY</li><li>TEIXON</li><li>KTTA</li><li>SEAH</li></ul>
+  </section>
+
+  <section class="work" id="work" aria-labelledby="h2w">
+    <h2 id="h2w">어디에 나갈 영상인지부터<br>정하고 만듭니다</h2><p class="eg">그림과 화면 분류는 예시입니다. 위아클래스의 실제 영상 장면으로 바꿉니다.</p>
+    <ul>
+      <li class="city"><button type="button" data-go="4"><img src="f/w_city.webp" alt="" loading="lazy" width="680" height="850"><span class="k">도심 전광판</span><span class="t">대한민국 혁신박람회 홍보영상</span><span class="w">행정안전부</span></button></li>
+      <li class="stage"><button type="button" data-go="3"><img src="f/w_stage.webp" alt="" loading="lazy" width="1220" height="871"><span class="k">행사 무대</span><span class="t">Physical AI 플랫폼 행사 오프닝영상</span><span class="w">LG CNS</span></button></li>
+      <li class="laptop"><button type="button" data-go="2"><img src="f/w_laptop.webp" alt="" loading="lazy" width="1170" height="836"><span class="k">노트북</span><span class="t">로봇수술 홍보영상</span><span class="w">고려대학교 안암병원</span></button></li>
+      <li class="phone"><button type="button" data-go="1"><img src="f/w_phone.webp" alt="" loading="lazy" width="660" height="825"><span class="k">휴대폰</span><span class="t">안전지원사업 광고영상</span><span class="w">경기도, 대한산업안전협회</span></button></li>
+    </ul>
+    <button type="button" class="pill line" data-soon>작업 모두 보기</button>
+  </section>
+
+  <section class="how" id="how" aria-labelledby="h2h">
+    <h2 id="h2h">기획안을 받은 날부터<br>내보내는 날까지</h2><p class="eg">진행 순서는 예시입니다. 위아클래스의 실제 순서로 바꿉니다.</p>
+    <ol>
+      <li><h3>기획안을 함께 읽습니다</h3><p>누가, 어느 화면에서, 몇 초 동안 볼지 정합니다.</p></li>
+      <li><h3>한 장면을 먼저 만듭니다</h3><p>전체를 만들기 전에 색과 움직임을 한 장면으로 맞춥니다.</p></li>
+      <li><h3>본편을 만듭니다</h3><p>모션, 디자인, 소리를 한 팀이 이어서 작업합니다.</p></li>
+      <li><h3>화면마다 재구성합니다</h3><p>세로, 가로, 무대용으로 글자와 구도를 바꿉니다.</p></li>
+    </ol>
+  </section>
+
+  <section class="end"><img src="f/end.webp" alt="" loading="lazy" width="1600" height="900"><h2>다음 기획안을<br>보여 주세요</h2><button type="button" class="pill light big" data-soon>견적 문의</button></section>
+</main>
+<footer><p>첫 화면 시안입니다. 작업 제목, 고객사 이름, 평점은 위아클래스 홈페이지에 공개된 내용입니다. 화면 속 영상과 3D 장면은 이 시안을 위해 가상으로 만들었고, 작업을 화면에 나눈 것과 진행 순서 문장은 예시입니다. 고객이 얻은 결과, 고객 후기, 자주 묻는 질문은 자료를 받아 이 아래에 채웁니다.</p></footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="film.js"></script><script src="s.js"></script>
+</body>
+</html>
